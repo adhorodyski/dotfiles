@@ -37,7 +37,6 @@
       5353   # mDNS (Crucial for phone/accessory discovery)
       19788  # OpenThread Link port (For multi-Border Router sync)
     ];
-    interfaces.tailscale0.allowedTCPPorts = [ 8123 ]; # Home Assistant
   };
 
   # Ensure multicast routing is allowed on the kernel level
