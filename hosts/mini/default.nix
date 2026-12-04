@@ -26,14 +26,16 @@
     };
   };
 
+  services.tailscale = {
+    enable = true;
+    extraSetFlags = [ "--ssh" ];
+  };
+
   networking.firewall = {
     enable = true;
     allowedUDPPorts = [
       5353   # mDNS (Crucial for phone/accessory discovery)
       19788  # OpenThread Link port (For multi-Border Router sync)
-    ];
-    allowedTCPPorts = [
-      8123 # HAOS App
     ];
   };
 
