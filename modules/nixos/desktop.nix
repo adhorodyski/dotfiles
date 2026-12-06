@@ -4,6 +4,8 @@
   # niri Wayland compositor (niri-flake nixos module — provides niri-session,
   # polkit/session integration, and auto-enables niri's Cachix binary cache).
   programs.niri.enable = true;
+  # The pinned niri-flake package still uses libdisplay-info 0.2, removed in 26.11.
+  programs.niri.package = pkgs.niri;
 
   services.displayManager.noctalia-greeter.enable = true;
 
