@@ -17,11 +17,11 @@
     shellAliases = {
       g = "git";
       nix-rebuild =
-        if pkgs.stdenv.isDarwin
+        if pkgs.stdenv.hostPlatform.isDarwin
         then "sudo darwin-rebuild switch --flake $HOME/dotfiles#macbook"
         else "sudo nixos-rebuild switch --flake $HOME/dotfiles#mini";
     };
-    profileExtra = lib.optionalString pkgs.stdenv.isDarwin ''
+    profileExtra = lib.optionalString pkgs.stdenv.hostPlatform.isDarwin ''
       for b in /opt/homebrew/bin/brew /usr/local/bin/brew; do
         [ -x "$b" ] && eval "$("$b" shellenv)" && break
       done
