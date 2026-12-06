@@ -16,7 +16,7 @@
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/v1.7.0";
     noctalia-greeter.inputs.nixpkgs.follows = "nixpkgs";
 
-    pi.url = "github:earendil-works/pi/v1.5.2";
+    pi.url = "github:earendil-works/pi/v1.8.0";
     pi.inputs.nixpkgs.follows = "nixpkgs";
 
     helium.url = "github:oxcl/nix-flake-helium-browser";
