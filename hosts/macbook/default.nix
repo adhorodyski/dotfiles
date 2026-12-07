@@ -10,7 +10,10 @@
 
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
 
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false; # Home Manager initializes interactive completion.
+  };
 
   users.users.adhorodyski.home = "/Users/adhorodyski";
 

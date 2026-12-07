@@ -26,7 +26,10 @@
     extraGroups = [ "wheel" "networkmanager" ];
     shell = pkgs.zsh;
   };
-  programs.zsh.enable = true;
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false; # Home Manager initializes interactive completion.
+  };
 
   # Lets prebuilt binaries run, e.g. the tree-sitter CLI
   programs.nix-ld.enable = true;
