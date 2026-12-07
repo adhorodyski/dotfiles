@@ -1,8 +1,16 @@
+{ lib, osConfig, pkgs, ... }:
+
+let
+  noctaliaConfig = ../../.config/noctalia/config.toml;
+in
 {
   xdg.configFile."niri/config.kdl".source = ../../.config/niri/config.kdl;
+  xdg.configFile."noctalia/config.toml".source = noctaliaConfig;
 
-  programs.noctalia = {
-    enable = true;
-    settings = ../../.config/noctalia/config.toml;
-  };
+  home.checks = [
+    (pkgs.runCommand "check-noctalia-config" { } ''
+      ${lib.getExe osConfig.programs.noctalia.package} config validate ${noctaliaConfig}
+      touch "$out"
+    '')
+  ];
 }
