@@ -8,16 +8,11 @@
     nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    noctalia.url = "github:noctalia-dev/noctalia/v5.4.0";
-
-    noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/v1.7.0";
-    noctalia-greeter.inputs.nixpkgs.follows = "nixpkgs";
-
     pi.url = "github:earendil-works/pi/v1.8.0";
     pi.inputs.nixpkgs.follows = "nixpkgs";
   };
 
-  outputs = { nixpkgs, home-manager, nix-darwin, noctalia, noctalia-greeter, pi, ... }:
+  outputs = { nixpkgs, home-manager, nix-darwin, pi, ... }:
     let
       commonHome = {
         home-manager = {
@@ -45,10 +40,8 @@
         system = "x86_64-linux";
         modules = [
           ./hosts/mini
-          noctalia-greeter.nixosModules.default
           home-manager.nixosModules.home-manager
           commonHome
-          { home-manager.users.adhorodyski.imports = [ noctalia.homeModules.default ]; }
         ];
       };
     };
