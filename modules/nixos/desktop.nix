@@ -1,11 +1,23 @@
 { pkgs, ... }:
 
 {
-  # niri Wayland compositor (niri-flake nixos module — provides niri-session,
-  # polkit/session integration, and auto-enables niri's Cachix binary cache).
-  programs.niri.enable = true;
-  # The pinned niri-flake package still uses libdisplay-info 0.2, removed in 26.11.
-  programs.niri.package = pkgs.niri;
+  programs.niri = {
+    enable = true;
+    useNautilus = false; # Use the GTK file chooser without installing Nautilus.
+  };
+
+  # Keep the graphical authentication agent previously provided by niri-flake.
+  systemd.user.services.niri-polkit = {
+    description = "PolicyKit authentication agent for Niri";
+    wantedBy = [ "niri.service" ];
+    after = [ "graphical-session.target" ];
+    partOf = [ "graphical-session.target" ];
+    serviceConfig = {
+      ExecStart = "${pkgs.kdePackages.polkit-kde-agent-1}/libexec/polkit-kde-authentication-agent-1";
+      Restart = "on-failure";
+      RestartSec = 1;
+    };
+  };
 
   services.displayManager.noctalia-greeter.enable = true;
 
@@ -16,12 +28,6 @@
     alsa.enable = true;
     alsa.support32Bit = true;
     pulse.enable = true;
-  };
-
-  # Wayland portals (GTK portal works outside GNOME).
-  xdg.portal = {
-    enable = true;
-    extraPortals = [ pkgs.xdg-desktop-portal-gtk ];
   };
 
   # GPU (Intel HD 4000 / Mesa — no proprietary driver).

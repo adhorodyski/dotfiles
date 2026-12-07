@@ -8,9 +8,6 @@
     nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    niri.url = "github:sodiboo/niri-flake";
-    niri.inputs.nixpkgs.follows = "nixpkgs";
-
     noctalia.url = "github:noctalia-dev/noctalia/v5.4.0";
 
     noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter/v1.7.0";
@@ -18,11 +15,9 @@
 
     pi.url = "github:earendil-works/pi/v1.8.0";
     pi.inputs.nixpkgs.follows = "nixpkgs";
-
-    helium.url = "github:oxcl/nix-flake-helium-browser";
   };
 
-  outputs = { self, nixpkgs, home-manager, nix-darwin, niri, noctalia, noctalia-greeter, pi, helium, ... }:
+  outputs = { nixpkgs, home-manager, nix-darwin, noctalia, noctalia-greeter, pi, ... }:
     let
       mkHome = sharedModules: {
         home-manager.useGlobalPkgs = true;
@@ -48,8 +43,7 @@
         modules = [
           ./hosts/mini
           ./modules/nixos
-          { nixpkgs.overlays = [ pi.overlays.default helium.overlays.default ]; }
-          niri.nixosModules.niri
+          { nixpkgs.overlays = [ pi.overlays.default ]; }
           noctalia-greeter.nixosModules.default
           home-manager.nixosModules.home-manager
           (mkHome [
