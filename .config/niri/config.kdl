@@ -50,7 +50,6 @@ binds {
     Mod+L { focus-column-right; }
     Mod+Q { close-window; }
     Mod+R { switch-preset-column-width; }
-    Mod+Return { spawn "ghostty"; }
     Mod+Shift+E { quit; }
     Mod+Shift+J { move-column-to-workspace-down; }
     Mod+Shift+K { move-column-to-workspace-up; }

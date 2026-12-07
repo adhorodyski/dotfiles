@@ -5,7 +5,6 @@
     enable = true;
     onActivation.cleanup = "zap";
     brews = [ "cocoapods" "rbenv" "watchman" ];
-    casks = [ "ghostty" ];
   };
 
   fonts.packages = [ pkgs.nerd-fonts.jetbrains-mono ];
