@@ -43,7 +43,7 @@ Terminal: [Ghostty](https://ghostty.org/)
 
 Shell: [Zsh](https://www.zsh.org/), [minimal](https://github.com/subnixr/minimal), [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)
 
-Editor: [Neovim](https://neovim.io/), [LazyVim](https://www.lazyvim.org/), [Zenbones](https://github.com/zenbones-theme/zenbones.nvim)
+Editor: [Neovim](https://neovim.io/), [LazyVim](https://www.lazyvim.org/)
 
 Git: [delta](https://github.com/dandavison/delta)
 

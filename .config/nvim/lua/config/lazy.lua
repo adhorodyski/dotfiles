@@ -20,10 +20,9 @@ require("lazy").setup({
   concurrency = is_linux and 1 or nil,
   git = { timeout = 300 },
   spec = {
-    -- add LazyVim and import its plugins
-    { "LazyVim/LazyVim", import = "lazyvim.plugins" },
-    -- import/override with your plugins
-    { import = "plugins" },
+    { "LazyVim/LazyVim", import = "lazyvim.plugins", opts = { colorscheme = "habamax" } },
+    { "folke/tokyonight.nvim", enabled = false },
+    { "catppuccin/nvim", name = "catppuccin", enabled = false },
   },
   defaults = {
     -- By default, only LazyVim plugins will be lazy-loaded. Your custom plugins will load during startup.
@@ -34,7 +33,7 @@ require("lazy").setup({
     version = false, -- always use the latest git commit
     -- version = "*", -- try installing the latest stable version for plugins that support semver
   },
-  install = { colorscheme = { "tokyonight" } },
+  install = { colorscheme = { "habamax" } },
   checker = {
     enabled = false, -- plugins are pinned by lazy-lock.json
     notify = false, -- notify on update
