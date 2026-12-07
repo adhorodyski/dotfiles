@@ -43,14 +43,6 @@
         rev = "6588a399744f34194a25988b4c159cb8b8c67e27";
         hash = "sha256-r5AIk7TzXQ5x+mXRA6isWCn0FvmICeFR36k5Kq4s+Yk=";
       }}/minimal.zsh
-
-      function mnml_git {
-          local statc="%{\e[0;38;2;230;112;78m%}"
-          local bname="$(git rev-parse --abbrev-ref HEAD 2> /dev/null)"
-          if [ -n "$bname" ]; then
-              printf '%b' "$statc$bname%{\e[0m%}"
-          fi
-      }
     '';
   };
 
