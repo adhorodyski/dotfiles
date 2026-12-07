@@ -37,6 +37,12 @@ sudo nixos-rebuild switch --flake .#mini
 
 Use the `nix-rebuild` alias.
 
+## Where settings live
+
+- `flake.nix` pins dependencies and wires up NixOS, nix-darwin, and Home Manager.
+- `hosts/mini/` and `hosts/macbook/` hold machine-specific settings. `hosts/mini/home.nix` is only for the Linux desktop.
+- `modules/home/` holds user configuration shared by both machines; `.config/` holds native app config files.
+
 ## Tools
 
 Terminal: [Ghostty](https://ghostty.org/)

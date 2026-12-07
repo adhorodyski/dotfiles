@@ -9,7 +9,6 @@
     gnupg
     gh
     fnm
-    pi
   ];
 
   home.sessionVariables.EDITOR = "nvim";

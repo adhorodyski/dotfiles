@@ -19,12 +19,16 @@
 
   outputs = { nixpkgs, home-manager, nix-darwin, noctalia, noctalia-greeter, pi, ... }:
     let
-      mkHome = sharedModules: {
-        home-manager.useGlobalPkgs = true;
-        home-manager.useUserPackages = true;
-        home-manager.backupFileExtension = "bak";
-        home-manager.sharedModules = sharedModules;
-        home-manager.users.adhorodyski = import ./modules/home;
+      commonHome = {
+        home-manager = {
+          useGlobalPkgs = true;
+          useUserPackages = true;
+          backupFileExtension = "bak";
+          users.adhorodyski = { pkgs, ... }: {
+            imports = [ ./modules/home ];
+            home.packages = [ pi.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+          };
+        };
       };
     in
     {
@@ -32,9 +36,8 @@
         system = "aarch64-darwin";
         modules = [
           ./hosts/macbook
-          { nixpkgs.overlays = [ pi.overlays.default ]; }
           home-manager.darwinModules.home-manager
-          (mkHome [ ])
+          commonHome
         ];
       };
 
@@ -42,14 +45,10 @@
         system = "x86_64-linux";
         modules = [
           ./hosts/mini
-          ./modules/nixos
-          { nixpkgs.overlays = [ pi.overlays.default ]; }
           noctalia-greeter.nixosModules.default
           home-manager.nixosModules.home-manager
-          (mkHome [
-            noctalia.homeModules.default
-            ./modules/home/linux
-          ])
+          commonHome
+          { home-manager.users.adhorodyski.imports = [ noctalia.homeModules.default ]; }
         ];
       };
     };
