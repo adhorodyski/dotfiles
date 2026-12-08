@@ -4,16 +4,14 @@
   imports = [
     ./hardware.nix
     ./base.nix
-    ./desktop.nix
   ];
-
-  home-manager.users.adhorodyski.imports = [ ./home.nix ];
 
   networking.hostName = "mini";
   zramSwap.enable = true;
   system.stateVersion = "26.05";
 
   hardware.bluetooth = {
+    enable = true;
     input.General.ClassicBondedOnly = false;
   };
 
