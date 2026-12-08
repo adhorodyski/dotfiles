@@ -37,6 +37,17 @@ sudo nixos-rebuild switch --flake .#mini
 
 Use the `nix-rebuild` alias.
 
+## Rex on `mini`
+
+`mini` runs a shared Rex system service. From a client with Rex installed, save its SSH address once:
+
+```sh
+rex hosts add mini ssh://adhorodyski@mini/run/rex/server.sock
+rex -S mini ls
+```
+
+SSH authenticates as `adhorodyski`; shared Rex sessions run as the `rex` system user.
+
 ## Tools
 
 Shell: [Zsh](https://www.zsh.org/), [minimal](https://github.com/subnixr/minimal), [zsh-autosuggestions](https://github.com/zsh-users/zsh-autosuggestions), [zsh-syntax-highlighting](https://github.com/zsh-users/zsh-syntax-highlighting)

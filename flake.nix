@@ -10,9 +10,11 @@
 
     pi.url = "github:earendil-works/pi/v1.8.0";
     pi.inputs.nixpkgs.follows = "nixpkgs";
+
+    rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
   };
 
-  outputs = { nixpkgs, home-manager, nix-darwin, pi, ... }:
+  outputs = { nixpkgs, home-manager, nix-darwin, pi, rex, ... }:
     let
       commonHome = {
         home-manager = {
@@ -40,6 +42,7 @@
         system = "x86_64-linux";
         modules = [
           ./hosts/mini
+          rex.nixosModules.default
           home-manager.nixosModules.home-manager
           commonHome
         ];
