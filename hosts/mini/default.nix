@@ -1,19 +1,17 @@
 { lib, pkgs, ... }:
 
 {
-  imports = [
-    ./hardware.nix
-    ./base.nix
-  ];
+  imports = [ ./hardware.nix ];
 
   networking.hostName = "mini";
-  zramSwap.enable = true;
+  time.timeZone = "Europe/Warsaw";
   system.stateVersion = "26.05";
 
-  hardware.bluetooth = {
-    enable = true;
-    input.General.ClassicBondedOnly = false;
-  };
+  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.configurationLimit = 10;
+  boot.loader.timeout = 3;
+  boot.loader.efi.canTouchEfiVariables = true;
+  systemd.defaultUnit = "multi-user.target";
 
   systemd.targets.sleep.enable = false;
   systemd.targets.suspend.enable = false;
@@ -30,35 +28,63 @@
     };
   };
 
-  services.tailscale = {
+  hardware.enableRedistributableFirmware = true;
+  hardware.bluetooth = {
     enable = true;
-    extraSetFlags = [ "--ssh" ];
+    input.General.ClassicBondedOnly = false;
   };
+  zramSwap.enable = true;
+
+  networking.networkmanager.enable = true;
+  systemd.services.NetworkManager-wait-online.enable = false;
+
+  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "b43-firmware";
+  networking.enableB43Firmware = true;
+  boot.blacklistedKernelModules = [ "wl" "brcmsmac" "brcmfmac" ];
 
   networking.firewall = {
     enable = true;
     allowedUDPPorts = [
-      5353   # mDNS (Crucial for phone/accessory discovery)
-      19788  # OpenThread Link port (For multi-Border Router sync)
+      5353
+      19788
     ];
   };
 
-  # Ensure multicast routing is allowed on the kernel level
   boot.kernel.sysctl = {
     "net.ipv6.conf.all.forwarding" = 1;
     "net.ipv6.conf.wlp2s0b1.accept_ra" = 2;
     "net.ipv6.conf.wlp2s0b1.accept_ra_rt_info_max_plen" = 64;
   };
 
-  nixpkgs.config.allowUnfreePredicate = pkg: lib.getName pkg == "b43-firmware";
-  networking.enableB43Firmware = true;
-  boot.blacklistedKernelModules = [ "wl" "brcmsmac" "brcmfmac" ];
+  services.tailscale = {
+    enable = true;
+    extraSetFlags = [ "--ssh" ];
+  };
 
   services.rex.enable = true;
   virtualisation.docker.enable = true;
-  users.users.adhorodyski.extraGroups = [ "docker" "rex" ];
   environment.systemPackages = [
     pkgs.docker-compose
     pkgs.restic
   ];
+
+  users.users.adhorodyski = {
+    isNormalUser = true;
+    extraGroups = [ "docker" "rex" "wheel" "networkmanager" ];
+    shell = pkgs.zsh;
+  };
+  programs.zsh = {
+    enable = true;
+    enableGlobalCompInit = false;
+  };
+
+  programs.nix-ld.enable = true;
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+  };
+  services.journald.settings.Journal.SystemMaxUse = "1G";
 }
