@@ -56,8 +56,9 @@
   networking.enableB43Firmware = true;
   boot.blacklistedKernelModules = [ "wl" "brcmsmac" "brcmfmac" ];
 
+  services.rex.enable = true;
   virtualisation.docker.enable = true;
-  users.users.adhorodyski.extraGroups = [ "docker" ];
+  users.users.adhorodyski.extraGroups = [ "docker" "rex" ];
   environment.systemPackages = [
     pkgs.docker-compose
     pkgs.restic
