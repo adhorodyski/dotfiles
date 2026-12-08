@@ -3,12 +3,10 @@
 {
   imports = [ ./hardware.nix ];
 
-  # Host identity
   networking.hostName = "mini";
   time.timeZone = "Europe/Warsaw";
   system.stateVersion = "26.05";
 
-  # Boot and power
   boot.loader.systemd-boot.enable = true;
   boot.loader.systemd-boot.configurationLimit = 10;
   boot.loader.timeout = 3;
@@ -30,7 +28,6 @@
     };
   };
 
-  # Hardware and memory
   hardware.enableRedistributableFirmware = true;
   hardware.bluetooth = {
     enable = true;
@@ -38,7 +35,6 @@
   };
   zramSwap.enable = true;
 
-  # Networking and remote access
   networking.networkmanager.enable = true;
   systemd.services.NetworkManager-wait-online.enable = false;
 
@@ -49,12 +45,11 @@
   networking.firewall = {
     enable = true;
     allowedUDPPorts = [
-      5353   # mDNS (Crucial for phone/accessory discovery)
-      19788  # OpenThread Link port (For multi-Border Router sync)
+      5353
+      19788
     ];
   };
 
-  # Ensure multicast routing is allowed on the kernel level
   boot.kernel.sysctl = {
     "net.ipv6.conf.all.forwarding" = 1;
     "net.ipv6.conf.wlp2s0b1.accept_ra" = 2;
@@ -66,7 +61,6 @@
     extraSetFlags = [ "--ssh" ];
   };
 
-  # Server services and tools
   services.rex.enable = true;
   virtualisation.docker.enable = true;
   environment.systemPackages = [
@@ -74,7 +68,6 @@
     pkgs.restic
   ];
 
-  # Admin account and CLI compatibility
   users.users.adhorodyski = {
     isNormalUser = true;
     extraGroups = [ "docker" "rex" "wheel" "networkmanager" ];
@@ -82,13 +75,11 @@
   };
   programs.zsh = {
     enable = true;
-    enableGlobalCompInit = false; # Home Manager initializes interactive completion.
+    enableGlobalCompInit = false;
   };
 
-  # Lets prebuilt binaries run, e.g. the tree-sitter CLI
   programs.nix-ld.enable = true;
 
-  # Nix and log retention
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
   nix.gc = {
     automatic = true;
