@@ -4,7 +4,7 @@
 
 This project uses [`nix`](https://nix.dev/). It comes preinstalled on NixOS, otherwise install it following [these guides](https://nix.dev/install-nix#install-nix).
 
-The `mini` setup assumes NixOS is already installed. No desktop is required.
+If you want to run NixOS, this guide assumes it's preinstalled with a GUI installer ISO.
 
 ## Getting started
 
@@ -25,16 +25,11 @@ nix --extra-experimental-features "nix-command flakes" \
 sudo ./result/sw/bin/darwin-rebuild switch --flake .#macbook
 ```
 
-**NixOS** `mini` (headless):
-
-Services start at boot without a login. Use Tailscale SSH for administration
-once the machine is enrolled and your tailnet policy allows access. A local
-text console remains available for setup and recovery.
+**NixOS** `mini`:
 
 ```sh
 cd ~/dotfiles
 cp /etc/nixos/hardware-configuration.nix hosts/mini/hardware.nix
-nix build .#nixosConfigurations.mini.config.system.build.toplevel --no-link
 sudo nixos-rebuild switch --flake .#mini
 ```
 
