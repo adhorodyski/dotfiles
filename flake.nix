@@ -8,7 +8,7 @@
     nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
-    pi.url = "github:earendil-works/pi/v1.8.0";
+    pi.url = "github:earendil-works/pi/v1.9.0";
     pi.inputs.nixpkgs.follows = "nixpkgs";
 
     rex.url = "https://pkgs.superlogical.com/rex/nix/stable.tar.gz";
