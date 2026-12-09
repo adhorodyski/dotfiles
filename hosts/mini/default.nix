@@ -65,7 +65,6 @@
   virtualisation.docker.enable = true;
   environment.systemPackages = [
     pkgs.docker-compose
-    pkgs.restic
   ];
 
   users.users.adhorodyski = {
